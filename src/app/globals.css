@@ -778,6 +778,21 @@ html {
   content: "";
 }
 
+.project-visit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: gap 180ms ease;
+}
+
+.project-visit-link:hover {
+  gap: 0.5rem;
+}
+
 .project-card-title {
   margin: 0.65rem 0 0.35rem;
   font-family: var(--font-display);
