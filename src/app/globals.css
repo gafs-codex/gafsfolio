@@ -475,6 +475,20 @@ html {
   background: var(--preview-wash);
 }
 
+.preview-study-label {
+  position: absolute;
+  z-index: 1;
+  top: 0.36rem;
+  right: 1.2rem;
+  padding: 0.22rem 0.42rem;
+  border: 1px solid color-mix(in oklab, var(--color-border) 72%, transparent);
+  border-radius: 2px;
+  background: var(--color-card);
+  color: var(--color-muted-foreground);
+  font-size: 0.54rem;
+  font-weight: 600;
+}
+
 .project-preview--northstar {
   --preview-accent: var(--color-primary);
   --preview-wash: oklch(0.93 0.04 146);
