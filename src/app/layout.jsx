@@ -1,6 +1,8 @@
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
+import Navbar from "../components/Navbar";
+import SiteFooter from "../components/sections/SiteFooter";
 
 export const metadata = {
     title: "Create Next App",
@@ -10,7 +12,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
     return (
         <html lang="en">
-            <body>{children}</body>
+            <body>
+                <div className="portfolio-shell">
+                    <Navbar />
+                    {children}
+                    <SiteFooter />
+                </div>
+            </body>
         </html>
     );
 }
