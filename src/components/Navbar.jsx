@@ -11,7 +11,7 @@ export default function Navbar() {
         <header className="site-header">
             <div className="container-wide header-inner">
                 <Link
-                    href={``}
+                    href={`/`}
                     className="wordmark active"
                 >
                     <span className="wordmark-mark">AA</span>
