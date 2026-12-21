@@ -1,46 +1,47 @@
-import Link from "next/link"
-import { ArrowUpRight } from 'lucide-react';
+"use client";
+
+import { usePathname } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
+import AppLink from "./ui/AppLink";
+import ButtonLink from "./ui/ButtonLink";
+import { site } from "../data/site";
 
 const links = [
-    { label: "Work", href: "/work" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" }
-]
+    { href: "/work", label: "Work" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
+];
+
 export default function Navbar() {
+    const pathname = usePathname();
+
+    const isActive = (href) => pathname === href || pathname.startsWith(`${href}/`);
+
     return (
         <header className="site-header">
             <div className="container-wide header-inner">
-                <Link
-                    href={`/`}
-                    className="wordmark active"
-                >
+                <AppLink href="/" className="wordmark" aria-label={`${site.name}, home`}>
                     <span className="wordmark-mark">AA</span>
-                    <span className="">Abdulmuiz Abdulgafar</span>
-                </Link>
+                    <span>{site.name}</span>
+                </AppLink>
 
-
-                <nav className="primary-nav">
-                    {links.map((link) => {
-                        return <Link
-                            key={link.href}
-                            className="nav-link"
-                            href={link.href}
+                <nav className="primary-nav" aria-label="Main">
+                    {links.map(({ href, label }) => (
+                        <AppLink
+                            key={href}
+                            href={href}
+                            className={`nav-link ${isActive(href) ? "nav-link-active" : ""}`}
+                            aria-current={isActive(href) ? "page" : undefined}
                         >
-                            {link.label}
-                        </Link>
-                    })}
+                            {label}
+                        </AppLink>
+                    ))}
                 </nav>
 
-                <div className="header-action">
-                    <Link
-                        className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 rounded-md px-3 text-xs"
-                        href={``}
-                    >
-                        Let’s talk
-                        <ArrowUpRight />
-                    </Link>
-                </div>
+                <ButtonLink href="/contact" variant="outline" className="header-action">
+                    Let’s talk <ArrowUpRight />
+                </ButtonLink>
             </div>
         </header>
-    )
+    );
 }
