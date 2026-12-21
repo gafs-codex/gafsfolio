@@ -489,7 +489,7 @@ html {
   font-weight: 600;
 }
 
-.project-preview--northstar {
+.project-preview--relay {
   --preview-accent: var(--color-primary);
   --preview-wash: oklch(0.93 0.04 146);
 }
@@ -499,12 +499,12 @@ html {
   --preview-wash: oklch(0.94 0.035 30);
 }
 
-.project-preview--relay {
+.project-preview--grove {
   --preview-accent: var(--color-project-sky);
   --preview-wash: oklch(0.93 0.035 225);
 }
 
-.project-preview--grove {
+.project-preview--northstar {
   --preview-accent: var(--color-project-gold);
   --preview-wash: oklch(0.95 0.04 88);
 }
