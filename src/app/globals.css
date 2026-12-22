@@ -509,6 +509,35 @@ html {
   --preview-wash: oklch(0.95 0.04 88);
 }
 
+.portfolio-cursor {
+  --cursor-x: -2rem;
+  --cursor-y: -2rem;
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 38%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--cursor-x), var(--cursor-y), 0) translate(-50%, -50%);
+  transition: opacity 160ms ease, width 200ms ease, height 200ms ease, background-color 200ms ease, border-color 200ms ease;
+  will-change: transform;
+}
+
+.portfolio-cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.portfolio-cursor[data-hovering="true"] {
+  width: 2.85rem;
+  height: 2.85rem;
+  border-color: color-mix(in oklab, var(--color-primary) 48%, transparent);
+  background-color: color-mix(in oklab, var(--color-primary) 8%, transparent);
+}
+
 .preview-window {
   min-height: 15rem;
   height: 100%;

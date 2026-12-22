@@ -15,7 +15,7 @@ export const site = {
 
 export const heroPreview = {
     theme: "relay",
-    brand: "relay",
+    brand: "northstar",
     overline: "YOUR OVERVIEW",
     heading: "Good morning",
     metrics: ["Cash flow", "Upcoming", "Savings"],
