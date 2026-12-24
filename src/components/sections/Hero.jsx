@@ -4,6 +4,7 @@ import AppLink from "../ui/AppLink";
 import ButtonLink from "../ui/ButtonLink";
 import Reveal from "../ui/Reveal";
 import ProjectPreview from "../projects/ProjectPreview";
+import SocialLinks from "../ui/SocialLinks";
 import { heroPreview, site } from "@/src/data/site";
 
 export default function Hero() {
@@ -34,6 +35,8 @@ export default function Hero() {
                         <span className="hero-note-mark"><Sparkles size={14} /></span>
                         Product-minded thinking, with care in the details.
                     </p>
+
+                    <SocialLinks className="hero-socials" />
                 </Reveal>
 
                 <Reveal className="hero-artwork">

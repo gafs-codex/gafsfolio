@@ -1,6 +1,8 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import AppLink from "@/src/components/ui/AppLink";
 import Reveal from "@/src/components/ui/Reveal";
+import SocialLinks from "@/src/components/ui/SocialLinks";
+import ContactForm from "@/src/components/contact/ContactForm";
 import { contact } from "@/src/data/contact";
 
 export const metadata = {
@@ -19,8 +21,19 @@ export default function ContactPage() {
                 </Reveal>
             </section>
 
-            <section className="contact-page container-wide">
-                <Reveal>
+            <section className="contact-page contact-page--split container-wide">
+                {/* Left column: details, email, and social links */}
+                <Reveal className="contact-info">
+
+                    <dl className="contact-details">
+                        {contact.details.map(({ label, value }) => (
+                            <div key={label} className="contact-detail-row">
+                                <dt>{label}</dt>
+                                <dd>{value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+
                     <span className="eyebrow">
                         <Mail size={16} aria-hidden="true" />
                         {contact.emailLabel}
@@ -31,17 +44,15 @@ export default function ContactPage() {
                         {contact.email}
                         <ArrowUpRight size={18} aria-hidden="true" />
                     </AppLink>
+
+                    <SocialLinks className="contact-socials" />
+
+
                 </Reveal>
 
+                {/* Right column: message form card */}
                 <Reveal>
-                    <dl className="contact-details">
-                        {contact.details.map(({ label, value }) => (
-                            <div key={label} className="contact-detail-row">
-                                <dt>{label}</dt>
-                                <dd>{value}</dd>
-                            </div>
-                        ))}
-                    </dl>
+                    <ContactForm email={contact.email} />
                 </Reveal>
             </section>
         </main>

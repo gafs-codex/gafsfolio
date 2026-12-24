@@ -11,9 +11,11 @@ export default function FocusAreas() {
                 </Reveal>
 
                 <div className="skills-grid">
-                    {focusAreas.map(({ title, text }) => (
+                    {focusAreas.map(({ title, header, text }) => (
                         <Reveal key={title} className="skill-group">
                             <h3>{title}</h3>
+
+                            <h4 className="text-[12px] underline">{header}</h4>
                             <p>{text}</p>
                         </Reveal>
                     ))}

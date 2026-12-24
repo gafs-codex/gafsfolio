@@ -11,7 +11,14 @@ export const site = {
         // Set this once a /projects page exists. The "View all projects" button stays hidden until then.
         projects: null,
     },
+    socials: [
+        { id: "github", label: "GitHub", href: "https://github.com/gafs-codex" },
+        { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/abdulmuiz-abdulgafar-4a6175210/" }, // paste your profile address
+        { id: "x", label: "X (Twitter)", href: "https://x.com/code_gaf" },
+    ],
 };
+
+
 
 export const heroPreview = {
     theme: "relay",
