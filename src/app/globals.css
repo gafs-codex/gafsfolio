@@ -1163,7 +1163,7 @@ html {
   color: var(--color-primary);
 }
 
-.reveal {
+/* .reveal {
   opacity: 1;
   transform: none;
 }
@@ -1177,7 +1177,7 @@ html {
 .reveal.reveal-visible {
   opacity: 1;
   transform: translateY(0);
-}
+} */
 
 .toolbox-grid {
   display: grid;
@@ -1534,6 +1534,42 @@ html.theme-fade *,
 html.theme-fade *::before,
 html.theme-fade *::after {
   transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease !important;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.wow-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  will-change: transform, opacity;
+}
+
+.wow-reveal.is-visible {
+  animation-name: fadeInUp;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-delay: var(--wow-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .wow-reveal,
+  .wow-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 @media (max-width: 700px) {

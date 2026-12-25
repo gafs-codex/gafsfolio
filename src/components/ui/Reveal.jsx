@@ -1,33 +1,48 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export default function Reveal({ as: Tag = "div", className = "", children, ...rest }) {
+export default function Reveal({
+    as: Tag = "div",
+    delay = 0,
+    className = "",
+    style,
+    children,
+    ...props
+}) {
     const ref = useRef(null);
+    const [visible, setVisible] = useState(false);
 
     useEffect(() => {
         const el = ref.current;
         if (!el) return;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        if (!("IntersectionObserver" in window)) return;
-        if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: no flash
 
-        el.classList.add("reveal-pending");
-        const observer = new IntersectionObserver(
+        if (!("IntersectionObserver" in window)) {
+            setVisible(true);
+            return;
+        }
+
+        const io = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    el.classList.add("reveal-visible");
-                    observer.disconnect();
+                    setVisible(true);
+                    io.disconnect(); // animate once
                 }
             },
-            { threshold: 0.15 }
+            { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
         );
-        observer.observe(el);
-        return () => observer.disconnect();
+
+        io.observe(el);
+        return () => io.disconnect();
     }, []);
 
     return (
-        <Tag ref={ref} className={`reveal ${className}`.trim()} {...rest}>
+        <Tag
+            ref={ref}
+            className={`wow-reveal ${visible ? "is-visible" : ""} ${className}`.trim()}
+            style={{ "--wow-delay": `${delay}s`, ...style }}
+            {...props}
+        >
             {children}
         </Tag>
     );

@@ -13,13 +13,14 @@ export const metadata = {
 export default function ContactPage() {
     return (
         <main id="top">
-            <section className="page-intro container-wide">
-                <Reveal>
+            <Reveal>
+                <section className="page-intro container-wide">
+
                     <span className="section-kicker">{contact.kicker}</span>
                     <h1 className="page-title">{contact.title}</h1>
                     <p className="page-lede">{contact.lede}</p>
-                </Reveal>
-            </section>
+                </section>
+            </Reveal>
 
             <section className="contact-page contact-page--split container-wide">
                 {/* Left column: details, email, and social links */}
