@@ -1,10 +1,10 @@
 "use client";
-
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import AppLink from "./ui/AppLink";
 import ButtonLink from "./ui/ButtonLink";
 import { site } from "../data/site";
+import ThemeToggle from "./ui/ThemeToggle";
 
 const links = [
     { href: "/work", label: "Work" },
@@ -38,9 +38,13 @@ export default function Navbar() {
                     ))}
                 </nav>
 
-                <ButtonLink href="/contact" variant="outline" className="header-action">
-                    Let’s talk <ArrowUpRight />
-                </ButtonLink>
+                <div className="header-tools">
+                    <ButtonLink href="/contact" className="header-action">
+                        Let’s talk <ArrowUpRight />
+                    </ButtonLink>
+
+                    <ThemeToggle />
+                </div>
             </div>
         </header>
     );
