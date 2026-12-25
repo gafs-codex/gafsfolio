@@ -7,6 +7,7 @@ import { site } from "../data/site";
 import ThemeToggle from "./ui/ThemeToggle";
 
 const links = [
+    { href: "/home", label: "Home" },
     { href: "/work", label: "Work" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
@@ -20,7 +21,7 @@ export default function Navbar() {
     return (
         <header className="site-header">
             <div className="container-wide header-inner">
-                <AppLink href="/" className="wordmark" aria-label={`${site.name}, home`}>
+                <AppLink href="/home" className="wordmark" aria-label={`${site.name}, home`}>
                     <span className="wordmark-mark">AA</span>
                     <span>{site.name}</span>
                 </AppLink>

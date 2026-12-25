@@ -1,10 +1,5 @@
-// import Navbar from "../components/Navbar"
-import HeroSection from "../components/HeroSection"
+import { redirect } from "next/navigation";
 
-export default function Home() {
-    return (
-        <main>
-            <HeroSection />
-        </main>
-    )
+export default function Root() {
+    redirect("/home");
 }
