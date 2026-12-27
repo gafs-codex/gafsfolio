@@ -37,6 +37,15 @@ export default function Navbar() {
                             {label}
                         </AppLink>
                     ))}
+
+                    <a
+                        href="/Abdulmuiz_Abdulgafar_Resume.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nav-link"
+                    >
+                        Resume
+                    </a>
                 </nav>
 
                 <div className="header-tools">
