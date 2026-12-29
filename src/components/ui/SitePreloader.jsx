@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const KEY = "gaf-preloader-seen";
+
 const DURATION = 1600; // minimum time on screen (ms)
 
 export default function SitePreloader() {
@@ -10,15 +10,7 @@ export default function SitePreloader() {
   const [phase, setPhase] = useState("loading"); // loading | leaving | done
 
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(KEY) === "1";
-    } catch {}
 
-    if (seen) {
-      setPhase("done");
-      return;
-    }
 
     const root = document.documentElement;
     root.style.overflow = "hidden"; // lock scroll while loading
@@ -33,9 +25,6 @@ export default function SitePreloader() {
       setPhase("leaving");
       t2 = setTimeout(() => {
         root.style.overflow = "";
-        try {
-          sessionStorage.setItem(KEY, "1");
-        } catch {}
         setPhase("done");
       }, 800);
     };

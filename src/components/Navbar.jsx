@@ -1,10 +1,12 @@
 "use client";
+
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import AppLink from "./ui/AppLink";
 import ButtonLink from "./ui/ButtonLink";
-import { site } from "../data/site";
 import ThemeToggle from "./ui/ThemeToggle";
+import { site } from "../data/site";
 
 const links = [
     { href: "/home", label: "Home" },
@@ -13,8 +15,24 @@ const links = [
     { href: "/contact", label: "Contact" },
 ];
 
+const RESUME_HREF = encodeURI("/Abdulmuiz Abdulgafar FEE Resume.pdf");
+
 export default function Navbar() {
     const pathname = usePathname();
+    const [open, setOpen] = useState(false);
+
+    // close the menu after navigating
+    useEffect(() => {
+        setOpen(false);
+    }, [pathname]);
+
+    // close on Escape
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (e) => e.key === "Escape" && setOpen(false);
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [open]);
 
     const isActive = (href) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -26,7 +44,12 @@ export default function Navbar() {
                     <span>{site.name}</span>
                 </AppLink>
 
-                <nav className="primary-nav" aria-label="Main">
+                <nav
+                    id="primary-nav"
+                    className="primary-nav"
+                    aria-label="Main"
+                    data-open={open}
+                >
                     {links.map(({ href, label }) => (
                         <AppLink
                             key={href}
@@ -39,10 +62,11 @@ export default function Navbar() {
                     ))}
 
                     <a
-                        href="/Abdulmuiz Abdulgafar FEE Resume.pdf"
+                        href={RESUME_HREF}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="nav-link"
+                        onClick={() => setOpen(false)}
                     >
                         Resume
                     </a>
@@ -54,6 +78,17 @@ export default function Navbar() {
                     </ButtonLink>
 
                     <ThemeToggle />
+
+                    <button
+                        type="button"
+                        className="menu-toggle"
+                        onClick={() => setOpen((v) => !v)}
+                        aria-expanded={open}
+                        aria-controls="primary-nav"
+                        aria-label={open ? "Close menu" : "Open menu"}
+                    >
+                        {open ? <X size={18} /> : <Menu size={18} />}
+                    </button>
                 </div>
             </div>
         </header>
