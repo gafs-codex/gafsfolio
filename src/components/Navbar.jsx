@@ -46,7 +46,7 @@ export default function Navbar() {
 
                 <nav
                     id="primary-nav"
-                    className="primary-nav"
+                    className={`primary-nav ${open ? "is-open" : ""}`}
                     aria-label="Main"
                     data-open={open}
                 >
