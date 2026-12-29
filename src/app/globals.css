@@ -310,18 +310,19 @@ html {
 }
 
 .gaf strong {
-  padding-inline: 0.15em;
+  padding-inline: 0.1em;
   border-radius: 2px;
-  /* highlighter-pen underline in your signal green */
-  background: linear-gradient(
-    transparent 58%,
-    color-mix(in oklab, var(--color-signal) 75%, transparent) 58%
-  );
+  background: linear-gradient(transparent 62%,
+      color-mix(in oklab, var(--color-signal) 75%, transparent) 62%);
   color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-size: 1.3em;
-  font-weight: 700;
-  transition: background-size 200ms ease;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.75em;
+  /* serif italics read smaller, so it's bumped up */
+  font-style: italic;
+  font-weight: 400;
+  /* this font only has 400, so don't force bold */
+  line-height: 1;
+  letter-spacing: 0.01em;
 }
 
 .hero-title .hero-dot {
@@ -1186,6 +1187,94 @@ html {
 
 .footer-top-link:hover {
   color: var(--color-primary);
+}
+
+
+/* ---------- Header tools ---------- */
+.header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  justify-self: end;
+}
+
+.header-tools .header-action {
+  justify-self: auto;
+}
+
+/* ---------- Theme toggle + menu toggle ---------- */
+.theme-toggle,
+.menu-toggle {
+  display: grid;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-foreground);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.theme-toggle:hover,
+.menu-toggle:hover {
+  border-color: color-mix(in oklab, var(--color-primary) 45%, var(--color-border));
+  background: color-mix(in oklab, var(--color-primary) 8%, transparent);
+  color: var(--color-primary);
+}
+
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* hamburger is hidden on desktop */
+.menu-toggle {
+  display: none;
+}
+
+/* smooth colour change when switching theme */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease !important;
+}
+
+/* ---------- Mobile menu ---------- */
+@media (max-width: 820px) {
+  .header-inner {
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .header-tools .header-action {
+    display: none;
+  }
+
+  .primary-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: grid;
+    justify-content: stretch;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-background);
+    box-shadow: 0 18px 30px rgb(0 0 0 / 14%);
+    opacity: 0;
+    visibility: hidden;
+  }
+
 }
 
 /* .reveal {

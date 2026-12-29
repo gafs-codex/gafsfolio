@@ -20,7 +20,7 @@ export default function Hero() {
                     </h1>
 
                     <h3 className="gaf">
-                        Call me <strong><i>Gaf</i></strong> for short
+                        Call me <strong>Gaf</strong> for short
                     </h3>
 
                     <p className="hero-role">{site.role}</p>

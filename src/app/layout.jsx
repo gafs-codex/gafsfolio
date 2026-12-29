@@ -1,5 +1,6 @@
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/space-grotesk";
+import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import SiteFooter from "../components/sections/SiteFooter";
