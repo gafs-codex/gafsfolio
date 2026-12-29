@@ -19,6 +19,10 @@ export default function Hero() {
                         <span className="hero-dot">.</span>
                     </h1>
 
+                    <h3 className="gaf">
+                        Call me <strong>Gaf</strong> for short
+                    </h3>
+
                     <p className="hero-role">{site.role}</p>
                     <p className="hero-copy">{site.intro}</p>
 

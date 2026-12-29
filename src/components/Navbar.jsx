@@ -39,7 +39,7 @@ export default function Navbar() {
                     ))}
 
                     <a
-                        href="/Abdulmuiz_Abdulgafar_Resume.pdf"
+                        href="/Abdulmuiz Abdulgafar FEE Resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="nav-link"
