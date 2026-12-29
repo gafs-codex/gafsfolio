@@ -1245,6 +1245,19 @@ html.theme-fade *::after {
 }
 
 /* ---------- Mobile menu ---------- */
+/* ---------- Mobile menu ---------- */
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 820px) {
   .header-inner {
     grid-template-columns: 1fr auto;
@@ -1259,22 +1272,50 @@ html.theme-fade *::after {
     display: none;
   }
 
-  .primary-nav {
+  .site-header .primary-nav {
+    display: none;
     position: absolute;
     top: 100%;
     right: 0;
     left: 0;
-    display: grid;
-    justify-content: stretch;
+    z-index: 60;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     gap: 0;
     padding: 0.5rem 1rem 1rem;
     border-bottom: 1px solid var(--color-border);
     background: var(--color-background);
     box-shadow: 0 18px 30px rgb(0 0 0 / 14%);
-    opacity: 0;
-    visibility: hidden;
   }
 
+  .site-header .primary-nav.is-open {
+    display: flex;
+    animation: nav-drop 200ms ease both;
+  }
+
+  .site-header .nav-link {
+    padding: 0.95rem 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent);
+    font-size: 1rem;
+  }
+
+  .site-header .nav-link:last-child {
+    border-bottom: 0;
+  }
+
+  /* active page: short bar instead of a full-width underline */
+  .site-header .nav-link-active::after {
+    right: auto;
+    bottom: 0.55rem;
+    width: 1.5rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .site-header .primary-nav {
+    padding-inline: 0.75rem;
+  }
 }
 
 /* .reveal {
