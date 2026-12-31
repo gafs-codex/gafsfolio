@@ -1333,6 +1333,30 @@ html.theme-fade *::after {
   opacity: 1;
   transform: translateY(0);
 } */
+/* ---------- Project screenshots ---------- */
+.project-shot-link {
+  display: block;
+}
+
+.project-shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-muted);
+}
+
+.project-shot img {
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-shot img {
+  transform: scale(1.03);
+}
+
 
 .toolbox-grid {
   display: grid;

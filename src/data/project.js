@@ -18,6 +18,7 @@ export const projects = [
             metrics: ["New arrivals", "Collections", "Popular"],
             body: "chart",
         },
+        image: "/projects/meridian.png",
     },
     {
         id: "testpay",
@@ -36,6 +37,7 @@ export const projects = [
             metrics: ["Wallets", "Checkout", "Events"],
             body: "list",
         },
+        image: "/projects/testpay.png",
     },
     {
         id: "sync",
@@ -45,7 +47,7 @@ export const projects = [
         focus: "Campus discovery",
         status: "Live online",
         tags: ["Marketplace", "Discovery", "Community"],
-        href: "www.letsyncyou.com",
+        href: "https://www.letsyncyou.com",
         preview: {
             theme: "fieldnote",
             brand: "sync",
@@ -54,6 +56,7 @@ export const projects = [
             metrics: ["Stay", "Eat", "Explore"],
             body: "list",
         },
+        image: "/projects/sync.png",
     },
     {
         id: "prexam",
@@ -72,5 +75,6 @@ export const projects = [
             metrics: ["Question bank", "In progress", "Results"],
             body: "chart",
         },
+        image: "/projects/prexam.png",
     },
 ];
