@@ -7,7 +7,8 @@ export const site = {
     links: {
         work: "#work",
         // The address from your resume. Change it if you prefer another.
-        contact: "mailto:abdulmuizgafarcodes@gmail.com",
+        // contact: "mailto:abdulmuizgafarcodes@gmail.com",
+        contact:"contact",
         // Set this once a /projects page exists. The "View all projects" button stays hidden until then.
         projects: null,
     },
